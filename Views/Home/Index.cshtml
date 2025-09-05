@@ -1,0 +1,189 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        margin: -20px -15px 40px -15px;
+    }
+    
+    .feature-card {
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+    
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+    }
+    
+    .cta-button {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        border: none;
+        padding: 15px 40px;
+        border-radius: 50px;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(238, 90, 36, 0.3);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .stats-section {
+        background: #f8f9fa;
+        padding: 60px 0;
+        margin: 60px -15px 40px -15px;
+    }
+    
+    .stat-card {
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #667eea;
+        display: block;
+    }
+</style>
+
+<!-- Sección Principal -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-4">Bienvenido al Universo Pokémon</h1>
+                <p class="lead mb-4">¡Descubre, explora y atrápalos a todos! Accede a información detallada sobre cada Pokémon a través de nuestra potente aplicación basada en API.</p>
+                <a href="@Url.Action("Index", "Pokemon")" class="cta-button">
+                    🚀 Comienza tu Aventura
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div style="font-size: 200px; opacity: 0.3;">⚡</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección de Características -->
+<div class="container mb-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h2 class="display-5 mb-3">¿Por qué elegir nuestra API Pokémon?</h2>
+            <p class="lead text-muted">Todo lo que necesitas para explorar el mundo Pokémon</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        📱
+                    </div>
+                    <h5 class="card-title fw-bold">Base de Datos Completa</h5>
+                    <p class="card-text">Accede a información detallada sobre todos los Pokémon, incluyendo estadísticas, tipos e imágenes de alta calidad desde la PokeAPI oficial.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        🎯
+                    </div>
+                    <h5 class="card-title fw-bold">Paginación Inteligente</h5>
+                    <p class="card-text">Navega eficientemente a través de miles de Pokémon con nuestro sistema de paginación intuitivo. Encuentra exactamente lo que buscas.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        ⚡
+                    </div>
+                    <h5 class="card-title fw-bold">Súper Rápido</h5>
+                    <p class="card-text">Construido con ASP.NET Core y optimizado para velocidad. Acceso instantáneo a datos Pokémon con tiempos de carga mínimos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección de Estadísticas -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number">1000+</span>
+                    <p class="mb-0 fw-bold">Pokémon Disponibles</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <p class="mb-0 fw-bold">Datos Oficiales</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <p class="mb-0 fw-bold">Siempre Disponible</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number">Rápido</span>
+                    <p class="mb-0 fw-bold">Velocidad Relámpago</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección de Llamada a la Acción -->
+<div class="container text-center mb-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h3 class="mb-4">¿Listo para comenzar tu aventura Pokémon?</h3>
+            <p class="lead mb-4">Únete a miles de entrenadores que ya están explorando el mundo Pokémon con nuestra aplicación.</p>
+            <a href="@Url.Action("Index", "Pokemon")" class="cta-button me-3">
+                Ver Todos los Pokémon
+            </a>
+            <a href="@Url.Action("Privacy")" class="btn btn-outline-secondary btn-lg">
+                Saber Más
+            </a>
+        </div>
+    </div>
+</div>

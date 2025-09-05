@@ -1,0 +1,198 @@
+﻿@model APIPokemon.Models.PokemonListViewModel
+@{
+    ViewData["Title"] = "Pokédex";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Header mejorado -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="text-center py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; color: white; margin-bottom: 30px;">
+                <h1 class="display-3 fw-bold mb-3">Pokédex</h1>
+                <p class="lead mb-0">Explora todos los Pokémon del universo</p>
+                <small class="d-block mt-2 opacity-75">Datos oficiales de la PokeAPI</small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cuadrícula de Pokémon -->
+    <div class="row g-4">
+        @foreach (var pokemon in Model.Pokemons)
+        {
+            <div class="col-xxl-2 col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm pokemon-card">
+                    <div class="card-img-container position-relative" style="height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #f8f9fa, #e9ecef);">
+                        <img src="@pokemon.ImageUrl" class="card-img-top" alt="@pokemon.Name" style="max-height: 180px; max-width: 180px; object-fit: contain; transition: transform 0.3s ease;">
+                        
+                        <!-- Número del Pokémon como badge -->
+                        <span class="position-absolute top-0 end-0 badge bg-primary m-2" style="font-size: 12px;">
+                            #@pokemon.Id.ToString("D3")
+                        </span>
+                    </div>
+                    <div class="card-body text-center p-3">
+                        <h5 class="card-title text-capitalize mb-0 fw-bold">@pokemon.Name</h5>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Pokemons.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info text-center" role="alert">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">🔍</div>
+                    <h4 class="alert-heading">No se encontraron Pokémon</h4>
+                    <p class="mb-0">No pudimos cargar los datos de Pokémon. Por favor, inténtalo de nuevo más tarde.</p>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Paginación mejorada -->
+    @if (Model.TotalPages > 1)
+    {
+        <div class="row mt-5">
+            <div class="col-12">
+                <!-- Información de página actual destacada -->
+                <div class="text-center mb-4">
+                    <div class="d-inline-block bg-light rounded-pill px-4 py-2">
+                        <strong>Página @Model.CurrentPage de @Model.TotalPages</strong>
+                        <small class="text-muted ms-2">(@Model.Pokemons.Count Pokémon en esta página)</small>
+                    </div>
+                </div>
+                
+                <nav aria-label="Paginación de Pokémon">
+                    <ul class="pagination justify-content-center flex-wrap">
+                        <!-- Botón Anterior -->
+                        <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                            @if (Model.HasPrevious)
+                            {
+                                <a class="page-link" href="@Url.Action("Index", new { page = Model.CurrentPage - 1 })">
+                                    <span aria-hidden="true">«</span> Anterior
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="page-link">
+                                    <span aria-hidden="true">«</span> Anterior
+                                </span>
+                            }
+                        </li>
+
+                        <!-- Páginas numéricas -->
+                        @{
+                            int startPage = Math.Max(1, Model.CurrentPage - 3);
+                            int endPage = Math.Min(Model.TotalPages, Model.CurrentPage + 3);
+                        }
+
+                        @if (startPage > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { page = 1 })">1</a>
+                            </li>
+                            @if (startPage > 2)
+                            {
+                                <li class="page-item disabled">
+                                    <span class="page-link">...</span>
+                                </li>
+                            }
+                        }
+
+                        @for (int i = startPage; i <= endPage; i++)
+                        {
+                            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                @if (i == Model.CurrentPage)
+                                {
+                                    <span class="page-link bg-primary text-white">
+                                        @i
+                                        <span class="sr-only">(actual)</span>
+                                    </span>
+                                }
+                                else
+                                {
+                                    <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                                }
+                            </li>
+                        }
+
+                        @if (endPage < Model.TotalPages)
+                        {
+                            @if (endPage < Model.TotalPages - 1)
+                            {
+                                <li class="page-item disabled">
+                                    <span class="page-link">...</span>
+                                </li>
+                            }
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { page = Model.TotalPages })">@Model.TotalPages</a>
+                            </li>
+                        }
+
+                        <!-- Botón Siguiente -->
+                        <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                            @if (Model.HasNext)
+                            {
+                                <a class="page-link" href="@Url.Action("Index", new { page = Model.CurrentPage + 1 })">
+                                    Siguiente <span aria-hidden="true">»</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="page-link">
+                                    Siguiente <span aria-hidden="true">»</span>
+                                </span>
+                            }
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Navegación rápida -->
+                <div class="text-center mt-4">
+                    <div class="btn-group" role="group" aria-label="Navegación rápida">
+                        <a href="@Url.Action("Index", new { page = 1 })" class="btn btn-outline-secondary btn-sm @(Model.CurrentPage == 1 ? "disabled" : "")">Primera</a>
+                        <a href="@Url.Action("Index", new { page = Model.TotalPages })" class="btn btn-outline-secondary btn-sm @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">Última</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .pokemon-card {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .pokemon-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .pokemon-card:hover img {
+        transform: scale(1.1);
+    }
+    
+    .card-img-container {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .pagination .page-link {
+        border-radius: 8px;
+        margin: 0 2px;
+        border: 1px solid #dee2e6;
+    }
+    
+    .pagination .page-item.active .page-link {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-color: #667eea;
+    }
+    
+   
+    
+</style>
